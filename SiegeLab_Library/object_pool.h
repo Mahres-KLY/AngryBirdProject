@@ -104,6 +104,6 @@ class ObjectPool
   int                              m_live_count = 0;
 };
 
-}  // namespace siege_lab
+}  
 
-#endif  // SIEGELAB_LIBRARY_OBJECT_POOL_H_
+#endif  
