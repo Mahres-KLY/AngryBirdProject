@@ -1,9 +1,10 @@
 #include "CameraManager.h"
 #include "FreeCamera.h"
+#include "OrbitCamera.h"
 
 CameraManager::CameraManager()
 {
-    m_currentCamera = new FreeCamera();
+    m_currentCamera = new OrbitCamera();
 }
 
 Camera3D CameraManager::getCamera()

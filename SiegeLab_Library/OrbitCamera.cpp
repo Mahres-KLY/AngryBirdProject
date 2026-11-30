@@ -19,8 +19,13 @@ void OrbitCamera::updateCamera(InputSnapshot& snapshot, float duration)
     if (IsMouseButtonDown(0)) {
         Vector2 newPosition = GetMousePosition();
 
-        m_orbitCamera.rotation += (newPosition.x - cursorPosition.x) * rotationSpeed;
-        m_orbitCamera.rotation += (newPosition.y - cursorPosition.y) * rotationSpeed;
+        m_yaw += (newPosition.x - cursorPosition.x) * rotationSpeed;
+        m_pitch += (newPosition.y - cursorPosition.y) * rotationSpeed;
+
+        if (m_pitch > 89)
+            m_pitch = 89;
+        if (m_pitch < 1)
+            m_pitch = 1;
     }
 
     cursorPosition = GetMousePosition();
@@ -34,15 +39,17 @@ void OrbitCamera::updateCamera(InputSnapshot& snapshot, float duration)
     distance += GetMouseWheelMove();
     if (distance < 1) distance = 1;
 
-    Matrix tiltMat = MatrixRotateX(m_orbitCamera.rotation * GetFrameTime()); // a matrix for the tilt rotation
-    Matrix rotMat = MatrixRotateY(m_orbitCamera.rotation * GetFrameTime()); // a matrix for the plane rotation
+    Vector3 cameraPosition = { 0, 0, distance };
+
+    Matrix tiltMat = MatrixRotateX(m_yaw * GetFrameTime()); // a matrix for the tilt rotation
+    Matrix rotMat = MatrixRotateY(m_pitch * GetFrameTime()); // a matrix for the plane rotation
     Matrix mat = MatrixMultiply(tiltMat, rotMat);
 
-    m_OrbitCamera.position = Vector3Transform(m_OrbitCamera.position, mat);
+    cameraPosition = Vector3Transform(cameraPosition, mat);
     moveVec = Vector3Transform(moveVec, rotMat);
 
     m_OrbitCamera.target = Vector3Add(m_OrbitCamera.target, moveVec);
-    m_OrbitCamera.position = Vector3Add(m_OrbitCamera.target, m_OrbitCamera.position);
+    m_OrbitCamera.position = Vector3Add(m_OrbitCamera.target, cameraPosition);
 }
 
 
