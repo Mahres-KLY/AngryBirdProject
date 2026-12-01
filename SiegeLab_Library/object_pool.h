@@ -99,11 +99,11 @@ class ObjectPool
   }
 
   std::array<ValueType, kCapacity> m_values{};
-  std::array<bool, kCapacity>      m_is_alive{};
-  std::array<int, kCapacity>       m_generations{};
-  int                              m_live_count = 0;
+  std::array<bool, kCapacity>  m_is_alive{};
+  std::array<int, kCapacity>  m_generations{};
+  int m_live_count = 0;
 };
 
-}  // namespace siege_lab
+}  
 
-#endif  // SIEGELAB_LIBRARY_OBJECT_POOL_H_
+#endif  

@@ -80,4 +80,4 @@ TEST(Pool, ClearInvalidatesHandles)
   EXPECT_EQ(30, *pool.Get(id_c));
 }
 
-}  // namespace siege_lab
+}  
