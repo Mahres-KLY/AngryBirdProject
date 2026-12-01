@@ -3,18 +3,19 @@
 
 enum class E_Keys {
 	A = 0,
+	W = 1,
+	S = 2,
+	D = 3,
+	Q = 4,
+	E = 5,
+	R = 6,
 	Count
 };
 
 struct InputSnapshot
 {
-	bool A = false;
-	bool E = false;
-	bool W = false;
-	bool S = false;
-	bool D = false;
-
 	bool keys[(int)E_Keys::Count];
+	
 
 	bool mouseLeft = false;
 	Vector2 mouseDelta;
@@ -23,7 +24,7 @@ struct InputSnapshot
 
 class InputController
 {
-	int raylibKeys[(int)E_Keys::Count] = { KEY_A };
+	int raylibKeys[(int)E_Keys::Count] = { KEY_A, KEY_W, KEY_S,KEY_D, KEY_Q, KEY_E, KEY_R };
 
 public:
 	InputSnapshot capture();

@@ -10,11 +10,10 @@ public:
 
 private:
 	Camera3D m_OrbitCamera;
-	Camera2D m_orbitCamera;
 
 
-	float m_yaw = 0.7f;
-	float m_pitch = 0.7f;
+	float m_yaw = 45;
+	float m_pitch = 45;
 	float rotationSpeed = 0.25f;
 	float moveSpeed = 3.0f;
 	float distance = 5;

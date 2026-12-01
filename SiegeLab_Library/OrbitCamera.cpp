@@ -1,4 +1,5 @@
 #include "OrbitCamera.h"
+#include "InputController.h"
 #include <iostream>
 
 #include "raylib.h"
@@ -6,9 +7,8 @@
 
 OrbitCamera::OrbitCamera()
 {
-    m_OrbitCamera.position = { 0.0f, 0.0f, 5.0f }; // Camera position
-    m_OrbitCamera.target = { 1.0f, 1.0f, 0.0f };      // Camera looking at point
-    m_orbitCamera.rotation = { 1 };                    // Camera2D 
+    m_OrbitCamera.position = { 10.0f, 10.0f, 10.0f }; // Camera position
+    m_OrbitCamera.target = { 0.0f, 0.0f, 0.0f };      // Camera looking at point
     m_OrbitCamera.up = { 0.0f, 1.0f, 0.0f };          // Camera up vector (rotation towards target)
     m_OrbitCamera.fovy = 45.0f;                                // Camera field-of-view Y
     m_OrbitCamera.projection = CAMERA_PERSPECTIVE;             // Camera projection type
@@ -19,8 +19,8 @@ void OrbitCamera::updateCamera(InputSnapshot& snapshot, float duration)
     if (IsMouseButtonDown(0)) {
         Vector2 newPosition = GetMousePosition();
 
-        m_yaw += (newPosition.x - cursorPosition.x) * rotationSpeed;
-        m_pitch += (newPosition.y - cursorPosition.y) * rotationSpeed;
+        m_yaw -= (newPosition.x - cursorPosition.x) * rotationSpeed;
+        m_pitch -= (newPosition.y - cursorPosition.y) * rotationSpeed;
 
         if (m_pitch > 89)
             m_pitch = 89;
@@ -31,18 +31,24 @@ void OrbitCamera::updateCamera(InputSnapshot& snapshot, float duration)
     cursorPosition = GetMousePosition();
 
     Vector3 moveVec = { 0, 0, 0 };
-    if (IsKeyDown(KEY_A))
+    if (snapshot.keys[(int)E_Keys::W])
+        moveVec.z = -moveSpeed * GetFrameTime();
+    if (snapshot.keys[(int)E_Keys::S])
+        moveVec.z = moveSpeed * GetFrameTime();
+    if (snapshot.keys[(int)E_Keys::A])
         moveVec.x = -moveSpeed * GetFrameTime();
-    if (IsKeyDown(KEY_D))
+    if (snapshot.keys[(int)E_Keys::D])
         moveVec.x = moveSpeed * GetFrameTime();
 
-    distance += GetMouseWheelMove();
+
+    // Zoom
+    distance -= GetMouseWheelMove();
     if (distance < 1) distance = 1;
 
     Vector3 cameraPosition = { 0, 0, distance };
 
-    Matrix tiltMat = MatrixRotateX(m_yaw * GetFrameTime()); // a matrix for the tilt rotation
-    Matrix rotMat = MatrixRotateY(m_pitch * GetFrameTime()); // a matrix for the plane rotation
+    Matrix tiltMat = MatrixRotateX(-m_pitch * DEG2RAD); // a matrix for the tilt rotation
+    Matrix rotMat = MatrixRotateY(m_yaw * DEG2RAD); // a matrix for the plane rotation
     Matrix mat = MatrixMultiply(tiltMat, rotMat);
 
     cameraPosition = Vector3Transform(cameraPosition, mat);
