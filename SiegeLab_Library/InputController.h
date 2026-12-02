@@ -15,7 +15,11 @@ enum class E_Keys {
 struct InputSnapshot
 {
 	bool keys[(int)E_Keys::Count];
-	
+
+
+	bool spacePressed = false;
+	bool onePressed = false;
+	bool twoPressed = false;
 
 	bool mouseLeft = false;
 	Vector2 mouseDelta;
@@ -29,4 +33,3 @@ class InputController
 public:
 	InputSnapshot capture();
 };
-

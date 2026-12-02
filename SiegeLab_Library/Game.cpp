@@ -1,43 +1,73 @@
 #include "pch.h"
-#include "framework.h"
 
 #include "Game.h"
-#include "CameraManager.h"
-#include "InputController.h"
 
 #include "raylib.h"
 
+constexpr float   kCubeSize = 2.0f;
+constexpr Vector3 kCubePosition = { 0.0f, 0.0f, 0.0f };
+
 void Game::Run()
 {
-	CameraManager cameraManager;
-	// Tell the window to use vsync and work on high DPI displays
-	SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
-	InputController inputController;
+    SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
+    InitWindow(800, 600, "Hello Raylib");
 
-	// Create the window and OpenGL context
-	InitWindow(800, 600, "Hello Raylib");
-	Vector3 cubePosition = { 0.0f, 0.0f, 0.0f };
+    while (!WindowShouldClose())
+    {
+        Update();
+        Draw();
+    }
 
-	// game loop
-	while (!WindowShouldClose())		// run the loop until the user presses ESCAPE or presses the Close button on the window
-	{
-		InputSnapshot snapshot = inputController.capture();
-		cameraManager.update(snapshot, GetFrameTime());
+    CloseWindow();
+}
 
-		// drawing
-		BeginDrawing();
+void Game::Update()
+{
+    InputSnapshot snapshot = m_input_controller.capture();
+    float frame_time = GetFrameTime();
 
-		ClearBackground(RAYWHITE);
-		BeginMode3D(cameraManager.getCamera());
-		DrawGrid(2000, 1.0f);
-		DrawCube(cubePosition, 2.0f, 2.0f, 2.0f, RED);
-		DrawCubeWires(cubePosition, 2.0f, 2.0f, 2.0f, MAROON);
-		EndMode3D();
+    m_camera_manager.update(snapshot, frame_time);
+    m_launcher.Update(BuildLauncherInput(snapshot), frame_time);
 
-		// end the frame and get ready for the next one  (display frame, poll input, etc...)
-		EndDrawing();
-	}
+    if (snapshot.spacePressed)
+    {
+        siege_lab::ShotSettings settings = m_launcher.GetShotSettings();
+        m_physics.Register(m_scene.SpawnProjectile(settings));
+    }
 
-	// destroy the window and cleanup the OpenGL context
-	CloseWindow();
+    int step_count = m_physics.ConsumeFixedSteps(frame_time);
+    for (int step = 0; step < step_count; ++step)
+    {
+        m_physics.Step();
+    }
+}
+
+void Game::Draw()
+{
+    BeginDrawing();
+    ClearBackground(RAYWHITE);
+
+    BeginMode3D(m_camera_manager.getCamera());
+    DrawGrid(2000, 1.0f);
+    DrawCube(kCubePosition, kCubeSize, kCubeSize, kCubeSize, RED);
+    DrawCubeWires(kCubePosition, kCubeSize, kCubeSize, kCubeSize, MAROON);
+    m_scene.ForEach([](siege_lab::GameEntity& _entity) { _entity.Draw(); });
+    EndMode3D();
+
+    EndDrawing();
+}
+
+siege_lab::LauncherInput Game::BuildLauncherInput(
+    const InputSnapshot& _snapshot) const
+{
+    siege_lab::LauncherInput input;
+    input.turn_left = _snapshot.keys[static_cast<int>(E_Keys::A)];
+    input.turn_right = _snapshot.keys[static_cast<int>(E_Keys::D)];
+    input.aim_up = _snapshot.keys[static_cast<int>(E_Keys::W)];
+    input.aim_down = _snapshot.keys[static_cast<int>(E_Keys::S)];
+    input.speed_down = _snapshot.keys[static_cast<int>(E_Keys::Q)];
+    input.speed_up = _snapshot.keys[static_cast<int>(E_Keys::E)];
+    input.select_standard = _snapshot.onePressed;
+    input.select_heavy = _snapshot.twoPressed;
+    return input;
 }
