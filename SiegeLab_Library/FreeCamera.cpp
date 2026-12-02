@@ -18,10 +18,7 @@ void FreeCamera::updateCamera(InputSnapshot& snapshot, float duration)
 {
     UpdateCamera(&m_FreeCamera, CAMERA_FREE);
 
-    if (snapshot.keys[(int)E_Keys::W]) m_FreeCamera.target = { 0.0f, 0.0f, 0.0f };
-    if (snapshot.keys[(int)E_Keys::A]) m_FreeCamera.target = { 0.0f, 0.0f, 0.0f };
-    if (snapshot.keys[(int)E_Keys::S]) m_FreeCamera.target = { 0.0f, 0.0f, 0.0f };
-    if (snapshot.keys[(int)E_Keys::D]) m_FreeCamera.target = {0.0f, 0.0f, 0.0f};
+    //if (snapshot.keys[(int)E_Keys::W]) m_FreeCamera.target = { 0.0f, 0.0f, 0.0f };
 
 }
 
