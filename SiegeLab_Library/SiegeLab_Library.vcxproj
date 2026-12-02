@@ -157,15 +157,22 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="FreeCamera.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="game_entity.h" />
+    <ClInclude Include="Launcher.h" />
+    <ClInclude Include="object_pool.h" />
     <ClInclude Include="ICameraController.h" />
     <ClInclude Include="InputController.h" />
     <ClInclude Include="OrbitCamera.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="projectile.h" />
+    <ClInclude Include="scene_objects.h" />
+    <ClInclude Include="temporary_physics.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="FreeCamera.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="Launcher.cpp" />
     <ClCompile Include="InputController.cpp" />
     <ClCompile Include="OrbitCamera.cpp" />
     <ClCompile Include="pch.cpp">
@@ -174,6 +181,9 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="projectile.cpp" />
+    <ClCompile Include="scene_objects.cpp" />
+    <ClCompile Include="temporary_physics.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">
