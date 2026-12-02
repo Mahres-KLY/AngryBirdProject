@@ -52,6 +52,16 @@ void Game::Draw()
     DrawCube(kCubePosition, kCubeSize, kCubeSize, kCubeSize, RED);
     DrawCubeWires(kCubePosition, kCubeSize, kCubeSize, kCubeSize, MAROON);
     m_scene.ForEach([](siege_lab::GameEntity& _entity) { _entity.Draw(); });
+
+    siege_lab::PredictionResult prediction =
+        m_predictor.PredictShot(m_launcher.GetShotSettings());
+    for (const cyclone::Vector3& point : prediction.positions)
+    {
+        Vector3 position = { static_cast<float>(point.x),
+                            static_cast<float>(point.y),
+                            static_cast<float>(point.z) };
+        DrawSphere(position, 0.05f, GRAY);
+    }
     EndMode3D();
 
     EndDrawing();

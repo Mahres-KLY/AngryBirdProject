@@ -167,6 +167,7 @@
     <ClInclude Include="projectile.h" />
     <ClInclude Include="scene_objects.h" />
     <ClInclude Include="temporary_physics.h" />
+    <ClInclude Include="trajectory_predictor.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CameraManager.cpp" />
@@ -184,6 +185,7 @@
     <ClCompile Include="projectile.cpp" />
     <ClCompile Include="scene_objects.cpp" />
     <ClCompile Include="temporary_physics.cpp" />
+    <ClCompile Include="trajectory_predictor.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">
