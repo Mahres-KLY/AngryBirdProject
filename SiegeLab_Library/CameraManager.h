@@ -1,6 +1,7 @@
 #pragma once
 
 #include "ICameraController.h"
+#include "InputController.h"
 #include "raylib.h"
 
 class CameraManager
@@ -9,7 +10,7 @@ class CameraManager
 
 public:
 	CameraManager();
-	Camera3D getCamera();	
+	Camera3D getCamera();
 	void update(InputSnapshot& snapshot, float duration);
 
 };

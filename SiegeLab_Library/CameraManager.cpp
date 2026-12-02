@@ -1,4 +1,5 @@
 #include "CameraManager.h"
+#include "FreeCamera.h"
 #include "OrbitCamera.h"
 
 CameraManager::CameraManager()
@@ -13,5 +14,5 @@ Camera3D CameraManager::getCamera()
 
 void CameraManager::update(InputSnapshot& snapshot, float duration)
 {
-    m_currentCamera->update(snapshot, duration);
+    m_currentCamera->updateCamera(snapshot, duration);
 }
