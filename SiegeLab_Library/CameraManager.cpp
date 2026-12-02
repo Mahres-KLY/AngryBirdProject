@@ -4,7 +4,11 @@
 
 CameraManager::CameraManager()
 {
-    m_currentCamera = new OrbitCamera();
+
+    m_FreeCamera = new FreeCamera;
+    m_OrbitCamera = new OrbitCamera;
+
+    m_currentCamera = m_FreeCamera;
 }
 
 Camera3D CameraManager::getCamera()
@@ -14,5 +18,13 @@ Camera3D CameraManager::getCamera()
 
 void CameraManager::update(InputSnapshot& snapshot, float duration)
 {
+    if (IsKeyPressed(KEY_V)){
+        if (m_currentCamera == m_FreeCamera) {
+            m_currentCamera = m_OrbitCamera;
+        }
+        else {
+            m_currentCamera = m_FreeCamera;
+        }
+    }
     m_currentCamera->updateCamera(snapshot, duration);
 }
