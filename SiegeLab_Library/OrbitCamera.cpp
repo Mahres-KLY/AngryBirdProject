@@ -16,6 +16,8 @@ OrbitCamera::OrbitCamera()
 
 void OrbitCamera::updateCamera(InputSnapshot& snapshot, float duration)
 {
+    UpdateCamera(&m_OrbitCamera, CAMERA_ORBITAL);
+
     if (IsMouseButtonDown(0)) {
         Vector2 newPosition = GetMousePosition();
 
@@ -29,8 +31,9 @@ void OrbitCamera::updateCamera(InputSnapshot& snapshot, float duration)
     }
 
     cursorPosition = GetMousePosition();
-
+    
     Vector3 moveVec = { 0, 0, 0 };
+    
     if (snapshot.keys[(int)E_Keys::W])
         moveVec.z = -moveSpeed * GetFrameTime();
     if (snapshot.keys[(int)E_Keys::S])
@@ -39,7 +42,7 @@ void OrbitCamera::updateCamera(InputSnapshot& snapshot, float duration)
         moveVec.x = -moveSpeed * GetFrameTime();
     if (snapshot.keys[(int)E_Keys::D])
         moveVec.x = moveSpeed * GetFrameTime();
-
+    
 
     // Zoom
     distance -= GetMouseWheelMove();
