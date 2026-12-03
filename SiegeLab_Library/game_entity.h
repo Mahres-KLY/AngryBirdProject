@@ -6,23 +6,20 @@
 namespace siege_lab
 {
 
-class GameEntity
-{
- public:
-  GameEntity() = default;
-  GameEntity(const GameEntity&) = delete;
-  GameEntity& operator=(const GameEntity&) = delete;
-  virtual ~GameEntity() = default;
+	class GameEntity
+	{
+	public:
+		virtual ~GameEntity() = default;
 
-  virtual void ConfigurePhysics() = 0;
-  virtual void Draw() const = 0;
-  cyclone::RigidBody& GetBody() { return m_body; }
-  const cyclone::RigidBody& GetBody() const { return m_body; }
+		virtual void ConfigurePhysics() = 0;
+		virtual void Draw() const = 0;
+		cyclone::RigidBody& GetBody() { return m_body; }
+		const cyclone::RigidBody& GetBody() const { return m_body; }
 
- private:
-  cyclone::RigidBody m_body;
-};
+	private:
+		cyclone::RigidBody        m_body;
+	};
 
-}  
+} 
 
-#endif  
+#endif 
