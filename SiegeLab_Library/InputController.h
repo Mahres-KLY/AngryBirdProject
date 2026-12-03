@@ -24,9 +24,8 @@ struct InputSnapshot
 
 class InputController
 {
-	int raylibKeys[(int)E_Keys::Count] = { KEY_A, KEY_W, KEY_S,KEY_D, KEY_Q, KEY_E, KEY_R };
+	int raylibKeys[(int)E_Keys::Count] = { KEY_A, KEY_W, KEY_S,KEY_D, KEY_Q, KEY_E, KEY_R};
 
 public:
 	InputSnapshot capture();
 };
-
