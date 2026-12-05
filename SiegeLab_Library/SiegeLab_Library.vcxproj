@@ -157,6 +157,12 @@
     <ClInclude Include="framework.h" />
     <ClInclude Include="FreeCamera.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="GameContext.h" />
+    <ClInclude Include="GameOver.h" />
+    <ClInclude Include="GameStateMachine.h" />
+    <ClInclude Include="IGameState.h" />
+    <ClInclude Include="PlayGame.h" />
+    <ClInclude Include="Start.h" />
     <ClInclude Include="game_entity.h" />
     <ClInclude Include="Launcher.h" />
     <ClInclude Include="object_pool.h" />
@@ -173,6 +179,9 @@
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="FreeCamera.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameOver.cpp" />
+    <ClCompile Include="GameStateMachine.cpp" />
+    <ClCompile Include="IGameState.cpp" />
     <ClCompile Include="Launcher.cpp" />
     <ClCompile Include="InputController.cpp" />
     <ClCompile Include="OrbitCamera.cpp" />
@@ -182,6 +191,8 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="PlayGame.cpp" />
+    <ClCompile Include="Start.cpp" />
     <ClCompile Include="projectile.cpp" />
     <ClCompile Include="scene_objects.cpp" />
     <ClCompile Include="temporary_physics.cpp" />
