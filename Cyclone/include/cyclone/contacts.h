@@ -27,6 +27,7 @@
 #define CYCLONE_CONTACTS_H
 
 #include "body.h"
+#include <functional>
 
 namespace cyclone {
 
@@ -106,6 +107,8 @@ namespace cyclone {
          */
         void setBodyData(RigidBody* one, RigidBody *two,
                          real friction, real restitution);
+
+        real getClosingSpeed() const;
 
     protected:
 
@@ -393,6 +396,12 @@ namespace cyclone {
         void resolveContacts(Contact *contactArray,
             unsigned numContacts,
             real duration);
+
+        void setObserver(
+            std::function<void(const Contact*, unsigned)> observer);
+
+    private:
+        std::function<void(const Contact*, unsigned)> observer;
 
     protected:
         /**
