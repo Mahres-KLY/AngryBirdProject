@@ -10,7 +10,18 @@
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="projectile.cpp" />
     <ClCompile Include="scene_objects.cpp" />
-    <ClCompile Include="temporary_physics.cpp" />
+    <ClCompile Include="block.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="collision_events.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="level_builder.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="physics_world.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
     <ClCompile Include="trajectory_predictor.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -77,7 +88,18 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="projectile.h" />
     <ClInclude Include="scene_objects.h" />
-    <ClInclude Include="temporary_physics.h" />
+    <ClInclude Include="block.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="collision_events.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="level_builder.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="physics_world.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
     <ClInclude Include="trajectory_predictor.h" />
   </ItemGroup>
   <ItemGroup>

@@ -36,6 +36,11 @@ void Projectile::Draw() const
   DrawSphere(center, static_cast<float>(m_sphere.radius), RED);
 }
 
+void Projectile::RegisterPhysics(PhysicsWorld& _world, EntityId _id)
+{
+  _world.RegisterSphere(_id, GetBody(), m_sphere);
+}
+
 void Projectile::SetupSphere(double _mass, double _radius)
 {
   cyclone::RigidBody& body = GetBody();

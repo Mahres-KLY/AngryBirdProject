@@ -38,6 +38,7 @@ namespace siege_lab
     public:
         void AddBox(const cyclone::Vector3& _center,
             const cyclone::Vector3& _half_size);
+        void ClearBoxes();
         PredictionResult PredictShot(const ShotSettings& _settings) const;
         PredictionResult Predict(Projectile& _ghost, int _max_steps) const;
 

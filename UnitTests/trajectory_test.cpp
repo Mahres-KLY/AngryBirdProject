@@ -1,8 +1,8 @@
 #include "pch.h"
 
 #include "projectile.h"
+#include "physics_world.h"
 #include "scene_objects.h"
-#include "temporary_physics.h"
 #include "trajectory_predictor.h"
 
 namespace siege_lab
@@ -47,13 +47,14 @@ namespace siege_lab
     TEST(Trajectory, DoesNotModifyPhysicsState)
     {
         SceneObjects scene;
-        TemporaryPhysics physics;
+        PhysicsWorld world;
         ShotSettings witness_settings;
         witness_settings.origin = cyclone::Vector3(-8.0, 1.0, 0.0);
         witness_settings.direction = cyclone::Vector3(12.0, 5.0, 0.0);
         witness_settings.speed = 1.0;
-        Projectile* witness = scene.SpawnProjectile(witness_settings);
-        physics.Register(witness);
+        EntityId witness_id = scene.SpawnProjectile(witness_settings);
+        GameEntity* witness = scene.Get(witness_id);
+        witness->RegisterPhysics(world, witness_id);
 
         TrajectoryPredictor predictor;
         StandardProjectile ghost;
@@ -68,7 +69,8 @@ namespace siege_lab
         EXPECT_NEAR(12.0, witness->GetBody().getVelocity().x, 1e-4);
         EXPECT_NEAR(5.0, witness->GetBody().getVelocity().y, 1e-4);
         EXPECT_EQ(1, scene.GetLiveCount());
-        EXPECT_EQ(0, physics.GetTotalContacts());
+        EXPECT_EQ(1, world.GetRegistrationCount());
+        EXPECT_EQ(0, world.GetLastContactCount());
     }
 
     TEST(Trajectory, StopsAtNearestObstacle)
