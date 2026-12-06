@@ -15,6 +15,7 @@ class Projectile : public GameEntity
   Projectile();
   void Fire(const ShotSettings& _settings);
   void Draw() const override;
+  void RegisterPhysics(PhysicsWorld& _world, EntityId _id) override;
   cyclone::CollisionSphere& GetSphere() { return m_sphere; }
   const cyclone::CollisionSphere& GetSphere() const { return m_sphere; }
 

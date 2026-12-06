@@ -11,6 +11,8 @@ namespace siege_lab
     {
         int slot = -1;
         int generation = 0;
+
+        bool operator==(const EntityId& _other) const = default;
     };
 
     template <typename ValueType, int kCapacity>

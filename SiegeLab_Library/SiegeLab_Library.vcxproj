@@ -172,7 +172,10 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="projectile.h" />
     <ClInclude Include="scene_objects.h" />
-    <ClInclude Include="temporary_physics.h" />
+    <ClInclude Include="block.h" />
+    <ClInclude Include="collision_events.h" />
+    <ClInclude Include="level_builder.h" />
+    <ClInclude Include="physics_world.h" />
     <ClInclude Include="trajectory_predictor.h" />
   </ItemGroup>
   <ItemGroup>
@@ -195,7 +198,10 @@
     <ClCompile Include="Start.cpp" />
     <ClCompile Include="projectile.cpp" />
     <ClCompile Include="scene_objects.cpp" />
-    <ClCompile Include="temporary_physics.cpp" />
+    <ClCompile Include="block.cpp" />
+    <ClCompile Include="collision_events.cpp" />
+    <ClCompile Include="level_builder.cpp" />
+    <ClCompile Include="physics_world.cpp" />
     <ClCompile Include="trajectory_predictor.cpp" />
   </ItemGroup>
   <ItemGroup>

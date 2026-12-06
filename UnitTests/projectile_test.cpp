@@ -1,8 +1,8 @@
 #include "pch.h"
 
 #include "Launcher.h"
+#include "physics_world.h"
 #include "projectile.h"
-#include "temporary_physics.h"
 
 namespace siege_lab
 {
@@ -44,19 +44,25 @@ namespace siege_lab
 
     TEST(Projectile, DoesNotCrossGround)
     {
-        TemporaryPhysics physics;
+        PhysicsWorld world;
+        cyclone::CollisionPlane ground;
+        ground.direction = cyclone::Vector3(0.0, 1.0, 0.0);
+        ground.offset = 0.0;
+        world.RegisterPlane(ground);
         StandardProjectile projectile;
         projectile.ConfigurePhysics();
         projectile.GetSphere().radius = 0.5;
         projectile.GetBody().setPosition(0.0, 3.0, 0.0);
-        physics.Register(&projectile);
+        projectile.RegisterPhysics(world, EntityId{ 0, 0 });
 
+        int contact_count = 0;
         for (int step = 0; step < 180; ++step)
         {
-            physics.Step();
+            world.Step(kFixedStep);
+            contact_count += world.GetLastContactCount();
         }
 
-        EXPECT_GE(physics.GetTotalContacts(), 1);
+        EXPECT_GE(contact_count, 1);
         EXPECT_NEAR(0.5, projectile.GetBody().getPosition().y, 0.1);
     }
 
@@ -69,7 +75,7 @@ namespace siege_lab
 
     SimulationResult SimulateAtFps(int _frame_count, double _fps)
     {
-        TemporaryPhysics physics;
+        PhysicsWorld world;
         StandardProjectile projectile;
         projectile.ConfigurePhysics();
         cyclone::RigidBody& body = projectile.GetBody();
@@ -77,15 +83,15 @@ namespace siege_lab
         body.setVelocity(10.0, 0.0, 0.0);
         body.setDamping(1.0, 1.0);
         body.setCanSleep(false);
-        physics.Register(&projectile);
+        projectile.RegisterPhysics(world, EntityId{ 0, 0 });
 
         SimulationResult result;
         for (int frame = 0; frame < _frame_count; ++frame)
         {
-            int step_count = physics.ConsumeFixedSteps(1.0 / _fps);
+            int step_count = world.ConsumeFixedSteps(1.0 / _fps);
             for (int step = 0; step < step_count; ++step)
             {
-                physics.Step();
+                world.Step(kFixedStep);
                 ++result.step_count;
             }
         }

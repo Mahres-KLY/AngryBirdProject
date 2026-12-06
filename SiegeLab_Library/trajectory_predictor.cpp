@@ -16,6 +16,11 @@ namespace siege_lab
         m_boxes.push_back(shape);
     }
 
+    void TrajectoryPredictor::ClearBoxes()
+    {
+        m_boxes.clear();
+    }
+
     PredictionResult TrajectoryPredictor::PredictShot(
         const ShotSettings& _settings) const
     {

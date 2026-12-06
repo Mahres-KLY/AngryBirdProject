@@ -2,7 +2,7 @@
 
 #include "IGameState.h"
 
-class PlayGame : IGameState
+class PlayGame : public IGameState
 {
 public:
 	void onEnter(GameContext& context) override;

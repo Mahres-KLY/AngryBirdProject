@@ -10,7 +10,7 @@ namespace siege_lab
         Clear();
     }
 
-    Projectile* SceneObjects::SpawnProjectile(const ShotSettings& _settings)
+    EntityId SceneObjects::SpawnProjectile(const ShotSettings& _settings)
     {
         Projectile* projectile = nullptr;
         if (_settings.projectile_kind == ProjectileKind::kHeavy)
@@ -23,8 +23,7 @@ namespace siege_lab
         }
         projectile->ConfigurePhysics();
         projectile->Fire(_settings);
-        m_pool.Create(projectile);
-        return projectile;
+        return m_pool.Create(projectile);
     }
 
     GameEntity* SceneObjects::Get(EntityId _id)

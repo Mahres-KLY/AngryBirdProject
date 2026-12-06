@@ -30,7 +30,7 @@ namespace siege_lab
             return m_pool.Create(entity);
         }
 
-        Projectile* SpawnProjectile(const ShotSettings& _settings);
+        EntityId SpawnProjectile(const ShotSettings& _settings);
         GameEntity* Get(EntityId _id);
         bool Destroy(EntityId _id);
         void Clear();

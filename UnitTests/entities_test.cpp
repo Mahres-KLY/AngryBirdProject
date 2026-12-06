@@ -1,5 +1,6 @@
 #include "pch.h"
 
+#include "block.h"
 #include "projectile.h"
 #include "scene_objects.h"
 
@@ -11,6 +12,7 @@ namespace siege_lab
 	public:
 		void ConfigurePhysics() override {}
 		void Draw() const override { ++m_draw_count; }
+		void RegisterPhysics(PhysicsWorld& _world, EntityId _id) override {}
 		int  GetDrawCount() const { return m_draw_count; }
 
 	private:
@@ -72,6 +74,28 @@ namespace siege_lab
 		EntityId id = scene.CreateEntity<StandardProjectile>();
 
 		EXPECT_NE(nullptr, scene.Get(id));
+	}
+
+	TEST(Entities, PillarCubeAndCageProfiles)
+	{
+		PillarBlock pillar;
+		CubeBlock cube;
+		CageBlock cage;
+
+		pillar.ConfigurePhysics();
+		cube.ConfigurePhysics();
+		cage.ConfigurePhysics();
+
+		EXPECT_NEAR(3.0, pillar.GetBody().getMass(), 1e-4);
+		EXPECT_NEAR(0.5, pillar.GetBox().halfSize.x, 1e-4);
+		EXPECT_NEAR(1.5, pillar.GetBox().halfSize.y, 1e-4);
+		EXPECT_NEAR(0.5, pillar.GetBox().halfSize.z, 1e-4);
+		EXPECT_NEAR(1.5, cube.GetBody().getMass(), 1e-4);
+		EXPECT_NEAR(0.5, cube.GetBox().halfSize.y, 1e-4);
+		EXPECT_NEAR(0.0, cage.GetBody().getInverseMass(), 1e-4);
+		EXPECT_NEAR(0.35, cage.GetBox().halfSize.x, 1e-4);
+		EXPECT_NEAR(0.65, cage.GetBox().halfSize.y, 1e-4);
+		EXPECT_NEAR(0.5, cage.GetBox().halfSize.z, 1e-4);
 	}
 
 }  

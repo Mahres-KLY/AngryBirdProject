@@ -114,6 +114,9 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="trajectory_test.cpp" />
+    <ClCompile Include="tower_test.cpp" />
+    <ClCompile Include="physics_world_test.cpp" />
+    <ClCompile Include="collision_events_test.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">

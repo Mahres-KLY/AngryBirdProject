@@ -556,6 +556,8 @@ void ContactResolver::resolveContacts(Contact *contacts,
     // Prepare the contacts for processing
     prepareContacts(contacts, numContacts, duration);
 
+    if (observer) observer(contacts, numContacts);
+
     // Resolve the interpenetration problems with the contacts.
     adjustPositions(contacts, numContacts, duration);
 
@@ -703,4 +705,15 @@ void ContactResolver::adjustPositions(Contact *c,
         }
         positionIterationsUsed++;
     }
+}
+
+real Contact::getClosingSpeed() const
+{
+    return -contactVelocity.x;
+}
+
+void ContactResolver::setObserver(
+    std::function<void(const Contact*, unsigned)> observer)
+{
+    ContactResolver::observer = observer;
 }

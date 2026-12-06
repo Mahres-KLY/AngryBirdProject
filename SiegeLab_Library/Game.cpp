@@ -3,6 +3,7 @@
 #include "Game.h"
 
 #include "raylib.h"
+#include "level_builder.h"
 
 constexpr float   kCubeSize = 2.0f;
 constexpr Vector3 kCubePosition = { 0.0f, 0.0f, 0.0f };
@@ -11,6 +12,7 @@ void Game::Run()
 {
     SetConfigFlags(FLAG_VSYNC_HINT | FLAG_WINDOW_HIGHDPI);
     InitWindow(800, 600, "Hello Raylib");
+    BuildLevel();
 
     while (!WindowShouldClose())
     {
@@ -19,6 +21,17 @@ void Game::Run()
     }
 
     CloseWindow();
+}
+
+void Game::BuildLevel()
+{
+    cyclone::CollisionPlane ground;
+    ground.direction = cyclone::Vector3(0.0, 1.0, 0.0);
+    ground.offset = 0.0;
+    m_world.RegisterPlane(ground);
+
+    siege_lab::LevelBuilder level_builder;
+    level_builder.BuildPillarCube(m_scene, m_world);
 }
 
 void Game::Update()
@@ -32,14 +45,25 @@ void Game::Update()
     if (snapshot.spacePressed)
     {
         siege_lab::ShotSettings settings = m_launcher.GetShotSettings();
-        m_physics.Register(m_scene.SpawnProjectile(settings));
+        siege_lab::EntityId id = m_scene.SpawnProjectile(settings);
+        m_scene.Get(id)->RegisterPhysics(m_world, id);
     }
 
-    int step_count = m_physics.ConsumeFixedSteps(frame_time);
+    int step_count = m_world.ConsumeFixedSteps(frame_time);
     for (int step = 0; step < step_count; ++step)
     {
-        m_physics.Step();
+        m_world.Step(siege_lab::kFixedStep);
     }
+
+    UpdatePredictionObstacles();
+}
+
+void Game::UpdatePredictionObstacles()
+{
+    m_predictor.ClearBoxes();
+    m_scene.ForEach([this](siege_lab::GameEntity& _entity) {
+        _entity.AddToPrediction(m_predictor);
+    });
 }
 
 void Game::Draw()
